@@ -1150,6 +1150,37 @@ Le Website ID Umami est toujours la valeur par défaut
 (`REMPLACER_PAR_VOTRE_WEBSITE_ID`) dans `src/lib/analytics.ts`, 28 jours
 après la décision du 21/09 de l'installer.
 
+### 02/11/2026, déploiement du pivot confirmé après cinq semaines de blocage réseau
+
+Accès réseau sortant disponible pour la première fois depuis le 28/09
+(`focus-emlyon.com` et `example.com` répondent tous les deux 200). Les 10
+URLs du pivot du 04/10 ont été vérifiées une par une en production : `/`,
+`/prestations`, `/videaste-evenementiel-lyon`, `/aftermovie-lyon`,
+`/videaste-soiree-privee-lyon`, `/aftermovie-soiree-club-lyon`,
+`/portfolio`, `/contact`, `/mentions-legales` répondent 200. `sitemap.xml`
+en ligne liste exactement ces 10 URLs (plus `/politique-confidentialite`),
+sans trace des 9 articles étudiants. Une ancienne URL d'article
+(`/articles/aftermovie-gala-etudiant-budget-delais`) renvoie bien 410, une
+URL inventée renvoie 404, `/contact/` redirige 301 vers `/contact`. Le code
+source de `/aftermovie-lyon` affiche un `<title>` et un `<link
+rel="canonical">` propres à la page (« Aftermovie à Lyon : le film de votre
+événement | FOCUS emlyon »), pas le titre de l'accueil : le pré-rendu
+annoncé le 04/10 fonctionne réellement en production, ce n'était jusqu'ici
+vérifié qu'en local. `npm ci` puis `npm run build` produisent en local les
+10 mêmes URLs et 11 pages + 404 pré-rendues, identiques à la production.
+
+**Le pivot du 04/10 est donc en ligne.** Date exacte du déploiement
+inconnue (le blocage réseau a empêché toute vérification hebdomadaire du
+28/09 au 26/10), mais sans effet sur la suite : la mesure J+21 ("au moins 6
+pages indexées", `SEO-ROADMAP.md`) part de la confirmation d'aujourd'hui,
+pas d'une date supposée.
+
+**Ne pas conclure** quoi que ce soit sur l'indexation ou le trafic sans
+l'export Search Console, toujours pas reçu depuis le 23/09 (41 jours). Le
+déploiement confirmé ne dit rien de l'effet sur Google : il dit seulement
+que Google peut désormais, pour la première fois depuis le 04/10, lire les
+pages piliers.
+
 ### 26/10/2026, quatrième semaine d'affilée dans le même état : rien ne bouge côté Mathieu
 
 Réseau sortant refusé pour la quatrième semaine consécutive (28/09, 05/10,
@@ -1238,6 +1269,11 @@ message final.
 | 26/10/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 33 jours. En attente. |
 | 26/10/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 35 jours après la décision du 21/09. Signalé à nouveau à Mathieu. |
 | 26/10/2026 | État du déploiement du pivot du 04/10 vérifié indirectement (git log, build local) | Aucune confirmation reçue depuis 22 jours, aucune vérification live possible. Statut toujours inconnu. |
+| 02/11/2026 | Accès réseau sortant testé sur `focus-emlyon.com` et `example.com` | 200 sur les deux, premier succès depuis le 28/09 (cinq semaines de blocage). |
+| 02/11/2026 | 10 URLs du pivot vérifiées en production (codes HTTP, `sitemap.xml`, titre/canonical de `/aftermovie-lyon`, 410 sur un ancien article, 404 sur une URL inventée, 301 sur `/contact/`) | Déploiement du pivot du 04/10 confirmé en ligne. Voir partie A. |
+| 02/11/2026 | `npm ci` et `npm run build` relancés en local | Build propre, 11 pages + 404, URLs identiques à la production. |
+| 02/11/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 42 jours après la décision du 21/09. |
+| 02/11/2026 | Recherche d'un export Search Console dans le dépôt, puis demande renvoyée à Mathieu | Aucun fichier trouvé, aucun export reçu depuis le 23/09, 41 jours. |
 
 ---
 
@@ -1246,9 +1282,8 @@ message final.
 - [x] ~~Confirmer que le `.htaccess` est déployé~~ : fait le 21/09, toutes les routes en 200.
 - [x] ~~Soumettre le sitemap~~ : resoumis le 23/09/2026.
 - [x] ~~Décider si on ralentit la cadence de publication automatique~~ : tranché par le pivot du 04/10, cadence arrêtée, déclencheur désactivé.
-- [ ] **Déployer le pivot du 04/10 sur Hostinger** (`npm run build`, upload complet de `dist/` dont `_p/` et `.htaccess`) et confirmer : code source de /prestations propre, /contact/ redirige, une URL inventée fait 404, un ancien article fait 410. 22 jours sans confirmation au 26/10. Tant que ce n'est pas confirmé, aucune des pages piliers n'est atteignable par Google.
-- [ ] Après déploiement confirmé : inspection d'URL et demandes d'indexation sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour).
-- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 35 jours d'écart au 26/10.
-- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10 et le 26/10** (Performances 3 mois + Indexation). 33 jours sans export reçu.
-- [ ] **Ouvrir l'accès réseau sortant de l'environnement cloud** (menu de l'environnement, Modifier, accès réseau) : bloqué quatre semaines de suite au 26/10 (28/09, 05/10, 19/10, 26/10), confirmé par le journal du proxy comme une politique de l'environnement, pas un problème du site.
-- [ ] Créer la fiche Google Business Profile (roadmap Phase 0), indépendant du déploiement.
+- [x] ~~Déployer le pivot du 04/10 sur Hostinger~~ : confirmé en ligne le 02/11, les 10 URLs répondent, 410 et 404 corrects, pré-rendu vérifié en production sur `/aftermovie-lyon`.
+- [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, jamais fait : cette session n'a pas accès à la Search Console.
+- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 42 jours d'écart au 02/11.
+- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10 et le 02/11** (Performances 3 mois + Indexation). 41 jours sans export reçu.
+- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »).
