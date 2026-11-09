@@ -1201,6 +1201,33 @@ sans la moindre donnée réelle sur l'effet du pivot le plus important décidé
 depuis la création du site. Point remonté à Mathieu avec insistance dans le
 message final.
 
+### 09/11/2026, revue hebdomadaire : pivot stable en production, rien de neuf côté Mathieu
+
+Accès réseau sortant disponible pour la deuxième semaine d'affilée (après
+cinq semaines de blocage, débloqué le 02/11). Les 10 routes de production
+vérifiées une par une (`/`, `/contact`, `/portfolio`, `/prestations`, les 4
+pages piliers, `/mentions-legales`) répondent toutes 200, l'ancienne URL
+d'article étudiant renvoie bien 410, `/sitemap.xml` est accessible et
+liste exactement les 10 URLs attendues, `/robots.txt` répond 200 et pointe
+vers ce sitemap. `npm ci` puis `npm run build` passent sans erreur en
+local, 11 pages + 404 pré-rendues, sitemap local identique à celui servi en
+production : aucun écart entre le dépôt et ce que Google peut lire
+aujourd'hui. `src/content/articles/` reste absent, confirmant qu'aucun
+article étudiant ne subsiste, publié ou en brouillon.
+
+Toujours aucun export Search Console reçu depuis le 23/09, 47 jours.
+Toujours aucun Website ID Umami renseigné (`src/lib/analytics.ts`), 49
+jours après la décision du 21/09. Recherche web menée sur l'existence
+d'une fiche Google Business Profile pour FOCUS : aucune trouvée, mais ce
+n'est pas une vérification directe sur Google Maps, à confirmer par
+Mathieu plutôt qu'à considérer comme acquis.
+
+**Rien à journaliser sur le fond cette semaine** : aucun commit depuis le
+02/11, le code est stable et conforme au pivot du 04/10. Les trois demandes
+en attente (export GSC, Website ID Umami, inspection d'URL + fiche Google
+Business Profile) sont reprises dans le message final avec date d'effet et
+date de vérification.
+
 ---
 
 ## Partie B, journal daté
@@ -1274,6 +1301,12 @@ message final.
 | 02/11/2026 | `npm ci` et `npm run build` relancés en local | Build propre, 11 pages + 404, URLs identiques à la production. |
 | 02/11/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 42 jours après la décision du 21/09. |
 | 02/11/2026 | Recherche d'un export Search Console dans le dépôt, puis demande renvoyée à Mathieu | Aucun fichier trouvé, aucun export reçu depuis le 23/09, 41 jours. |
+| 09/11/2026 | Codes HTTP vérifiés en production sur 10 routes (accueil, contact, portfolio, prestations, 4 pages piliers, mentions légales) + ancien article + sitemap + robots.txt | Tout répond 200, sauf l'ancien article (410, attendu). Sitemap production identique aux 10 URLs attendues, robots.txt pointe dessus. |
+| 09/11/2026 | `npm ci` et `npm run build` relancés en local, sitemap local comparé à la production | Build propre, 11 pages + 404 pré-rendues, sitemap local identique à la production : aucun écart entre dépôt et site en ligne. |
+| 09/11/2026 | Inventaire de `src/content/articles/` | Dossier absent, confirme 0 article publié et 0 brouillon, cohérent avec le pivot du 04/10. |
+| 09/11/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 47 jours. |
+| 09/11/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 49 jours après la décision du 21/09. |
+| 09/11/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Aucune fiche trouvée, mais recherche non équivalente à une vérification directe sur Google Maps. À confirmer par Mathieu. |
 
 ---
 
@@ -1283,7 +1316,7 @@ message final.
 - [x] ~~Soumettre le sitemap~~ : resoumis le 23/09/2026.
 - [x] ~~Décider si on ralentit la cadence de publication automatique~~ : tranché par le pivot du 04/10, cadence arrêtée, déclencheur désactivé.
 - [x] ~~Déployer le pivot du 04/10 sur Hostinger~~ : confirmé en ligne le 02/11, les 10 URLs répondent, 410 et 404 corrects, pré-rendu vérifié en production sur `/aftermovie-lyon`.
-- [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, jamais fait : cette session n'a pas accès à la Search Console.
-- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 42 jours d'écart au 02/11.
-- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10 et le 02/11** (Performances 3 mois + Indexation). 41 jours sans export reçu.
-- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »).
+- [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, toujours jamais fait une semaine plus tard : cette session n'a pas accès à la Search Console.
+- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 49 jours d'écart au 09/11.
+- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10, le 02/11 et le 09/11** (Performances 3 mois + Indexation). 47 jours sans export reçu.
+- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »). Aucune fiche trouvée en recherche web au 09/11, à confirmer directement sur Google Maps/Business Profile.
