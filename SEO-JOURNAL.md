@@ -1201,6 +1201,45 @@ sans la moindre donnée réelle sur l'effet du pivot le plus important décidé
 depuis la création du site. Point remonté à Mathieu avec insistance dans le
 message final.
 
+### 23/11/2026, revue hebdomadaire : pivot stable depuis trois semaines, trois demandes toujours sans réponse
+
+Accès réseau sortant disponible, troisième semaine d'affilée sans coupure
+(après le déblocage du 02/11). Les routes `/`, `/contact`, `/portfolio`,
+`/prestations`, `/articles`, `/mentions-legales` et `/aftermovie-lyon`
+répondent toutes 200. L'ancienne URL d'article étudiant
+(`/articles/aftermovie-gala-etudiant-budget-delais`) renvoie bien 410.
+`/sitemap.xml` liste exactement les 10 mêmes URLs que depuis le 02/11,
+`/robots.txt` répond 200. `npm ci` puis `npm run build` passent sans
+erreur en local, 11 pages + 404 pré-rendues. `src/content/articles/`
+reste absent : 0 article publié, 0 brouillon.
+
+Détail trouvé en comparant le sitemap local au sitemap de production :
+les 10 `lastmod` servis en ligne sont tous identiques, 2026-11-09, alors
+que `scripts/generate-sitemap.mjs` calcule normalement une date par page
+à partir de `git log` sur les fichiers sources (en local, ça donne bien
+des dates différentes par page : 2026-10-04 pour les pages du pivot,
+2026-09-21 pour `/contact`). Une date uniforme sur les dix pages, pile
+celle du dernier build connu, correspond exactement à ce que produit le
+script quand `git log` échoue pour chaque fichier : il retombe sur la
+date du jour du build, appliquée à tout. Cause probable : l'environnement
+où Mathieu lance `npm run build` avant l'upload n'a pas l'historique git
+complet (zip sans `.git`, ou clone superficiel). Effet SEO quasi nul,
+`lastmod` est un signal que Google pondère peu et ignore s'il le juge
+peu fiable, donc **pas traité cette semaine** (voir liste des choses non
+faites). À corriger si l'un des trois blocages ci-dessous se dénoue et
+qu'il reste du temps.
+
+Recherche web menée à nouveau sur l'existence d'une fiche Google Business
+Profile pour FOCUS (« FOCUS emlyon association audiovisuelle Google
+Business Profile Lyon fiche ») : aucune fiche trouvée, seulement les
+pages `em-lyon.com` qui décrivent l'association sans donner d'adresse,
+téléphone ni horaires exploitables par Google. Même constat qu'au 09/11,
+deux semaines plus tard, confirmé à nouveau mais toujours pas par une
+vérification directe sur Google Maps/Business Profile, que seul Mathieu
+peut faire.
+
+Aucun export Search Console dans le dépôt. Aucun commit depuis le 09/11.
+
 ### 09/11/2026, revue hebdomadaire : pivot stable en production, rien de neuf côté Mathieu
 
 Accès réseau sortant disponible pour la deuxième semaine d'affilée (après
@@ -1307,6 +1346,12 @@ date de vérification.
 | 09/11/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 47 jours. |
 | 09/11/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 49 jours après la décision du 21/09. |
 | 09/11/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Aucune fiche trouvée, mais recherche non équivalente à une vérification directe sur Google Maps. À confirmer par Mathieu. |
+| 23/11/2026 | Codes HTTP vérifiés en production sur 7 routes + ancien article + sitemap + robots.txt | Tout répond 200, sauf l'ancien article (410, attendu). Identique au 09/11. |
+| 23/11/2026 | `npm ci` et `npm run build` relancés en local, sitemap local comparé à la production | Build propre, 11 pages + 404. Les 10 URLs sont identiques, mais tous les `lastmod` de production sont la même date (2026-11-09) alors que le calcul local donne une date par page. Cause probable identifiée : `git log` indisponible dans l'environnement de build de Mathieu. Non corrigé cette semaine, voir partie A. |
+| 23/11/2026 | Inventaire de `src/content/articles/` | Dossier absent, confirme 0 article publié et 0 brouillon. |
+| 23/11/2026 | Recherche d'un export Search Console dans le dépôt, puis demande renvoyée à Mathieu | Aucun fichier trouvé, aucun export reçu depuis le 23/09, 61 jours. |
+| 23/11/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 63 jours après la décision du 21/09. |
+| 23/11/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Toujours aucune fiche trouvée, deux semaines après le même constat du 09/11. À confirmer par Mathieu sur Google Maps/Business Profile. |
 
 ---
 
@@ -1316,7 +1361,8 @@ date de vérification.
 - [x] ~~Soumettre le sitemap~~ : resoumis le 23/09/2026.
 - [x] ~~Décider si on ralentit la cadence de publication automatique~~ : tranché par le pivot du 04/10, cadence arrêtée, déclencheur désactivé.
 - [x] ~~Déployer le pivot du 04/10 sur Hostinger~~ : confirmé en ligne le 02/11, les 10 URLs répondent, 410 et 404 corrects, pré-rendu vérifié en production sur `/aftermovie-lyon`.
-- [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, toujours jamais fait une semaine plus tard : cette session n'a pas accès à la Search Console.
-- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 49 jours d'écart au 09/11.
-- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10, le 02/11 et le 09/11** (Performances 3 mois + Indexation). 47 jours sans export reçu.
-- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »). Aucune fiche trouvée en recherche web au 09/11, à confirmer directement sur Google Maps/Business Profile.
+- [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, toujours jamais fait trois semaines plus tard : cette session n'a pas accès à la Search Console.
+- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 63 jours d'écart au 23/11.
+- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10, le 02/11, le 09/11 et le 23/11** (Performances 3 mois + Indexation). 61 jours sans export reçu.
+- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »). Aucune fiche trouvée en recherche web au 09/11 ni au 23/11, à confirmer directement sur Google Maps/Business Profile.
+- [ ] Corriger le fallback de `lastmod` dans `scripts/generate-sitemap.mjs` quand `git log` échoue (probablement l'historique git absent dans l'environnement de build de Mathieu) : la production sert la même date sur les 10 URLs depuis au moins le 09/11. Repéré le 23/11, non traité, impact SEO faible.
