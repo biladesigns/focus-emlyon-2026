@@ -10,22 +10,27 @@ import { join } from 'node:path';
 
 const ORIGIN = 'https://focus-emlyon.com';
 
-// Chaque route et les fichiers dont dépend son contenu.
+// Chaque route, les fichiers dont dépend son contenu, et une date de repli
+// (dernier commit connu dans CE dépôt) utilisée quand `git log` échoue au
+// moment du build, ce qui arrive dans l'environnement de déploiement de
+// Mathieu (pas d'historique git complet) : sans ce repli, le script retombe
+// sur la date du jour, donc un lastmod identique sur les 10 pages à chaque
+// build, qui change à chaque nouveau build sans que rien n'ait changé.
 const ROUTES = [
-  { path: '/',                          changefreq: 'weekly',  priority: '1.0', sources: ['src/pages/Index.tsx', 'src/components'] },
-  { path: '/prestations',               changefreq: 'monthly', priority: '0.9', sources: ['src/pages/Prestations.tsx'] },
-  { path: '/videaste-evenementiel-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/VideasteEvenementielLyon.tsx', 'src/components/PagePilier.tsx'] },
-  { path: '/aftermovie-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/AftermovieLyon.tsx', 'src/components/PagePilier.tsx'] },
-  { path: '/videaste-soiree-privee-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/VideasteSoireePriveeLyon.tsx', 'src/components/PagePilier.tsx'] },
-  { path: '/aftermovie-soiree-club-lyon', changefreq: 'monthly', priority: '0.8', sources: ['src/pages/AftermovieSoireeClubLyon.tsx', 'src/components/PagePilier.tsx'] },
-  { path: '/portfolio',                 changefreq: 'weekly',  priority: '0.8', sources: ['src/pages/Portfolio.tsx'] },
-  { path: '/contact',                   changefreq: 'monthly', priority: '0.8', sources: ['src/pages/Contact.tsx', 'src/components/Contact.tsx'] },
-  { path: '/articles',                  changefreq: 'weekly',  priority: '0.7', sources: ['src/pages/Articles.tsx', 'src/content/articles'] },
-  { path: '/mentions-legales',          changefreq: 'yearly',  priority: '0.3', sources: ['src/pages/MentionsLegales.tsx'] },
-  { path: '/politique-confidentialite', changefreq: 'yearly',  priority: '0.3', sources: ['src/pages/PolitiqueConfidentialite.tsx'] },
+  { path: '/',                          changefreq: 'weekly',  priority: '1.0', sources: ['src/pages/Index.tsx', 'src/components'], fallback: '2026-10-04' },
+  { path: '/prestations',               changefreq: 'monthly', priority: '0.9', sources: ['src/pages/Prestations.tsx'], fallback: '2026-10-04' },
+  { path: '/videaste-evenementiel-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/VideasteEvenementielLyon.tsx', 'src/components/PagePilier.tsx'], fallback: '2026-10-04' },
+  { path: '/aftermovie-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/AftermovieLyon.tsx', 'src/components/PagePilier.tsx'], fallback: '2026-10-04' },
+  { path: '/videaste-soiree-privee-lyon', changefreq: 'monthly', priority: '0.9', sources: ['src/pages/VideasteSoireePriveeLyon.tsx', 'src/components/PagePilier.tsx'], fallback: '2026-10-04' },
+  { path: '/aftermovie-soiree-club-lyon', changefreq: 'monthly', priority: '0.8', sources: ['src/pages/AftermovieSoireeClubLyon.tsx', 'src/components/PagePilier.tsx'], fallback: '2026-10-04' },
+  { path: '/portfolio',                 changefreq: 'weekly',  priority: '0.8', sources: ['src/pages/Portfolio.tsx'], fallback: '2026-10-04' },
+  { path: '/contact',                   changefreq: 'monthly', priority: '0.8', sources: ['src/pages/Contact.tsx', 'src/components/Contact.tsx'], fallback: '2026-09-21' },
+  { path: '/articles',                  changefreq: 'weekly',  priority: '0.7', sources: ['src/pages/Articles.tsx', 'src/content/articles'], fallback: '2026-10-04' },
+  { path: '/mentions-legales',          changefreq: 'yearly',  priority: '0.3', sources: ['src/pages/MentionsLegales.tsx'], fallback: '2026-10-04' },
+  { path: '/politique-confidentialite', changefreq: 'yearly',  priority: '0.3', sources: ['src/pages/PolitiqueConfidentialite.tsx'], fallback: '2026-10-04' },
 ];
 
-const lastModified = (sources) => {
+const lastModified = (sources, fallback) => {
   const dates = sources
     .map((src) => {
       try {
@@ -37,7 +42,7 @@ const lastModified = (sources) => {
       }
     })
     .filter(Boolean);
-  return dates.sort().at(-1) || new Date().toISOString().slice(0, 10);
+  return dates.sort().at(-1) || fallback;
 };
 
 // Articles markdown publies (les brouillons restent hors du sitemap).
@@ -60,7 +65,7 @@ const articles = (() => {
         path: `/articles/${fichier.replace(/\.md$/, '')}`,
         changefreq: 'monthly',
         priority: '0.7',
-        lastmod: champ('date') || lastModified([join(DOSSIER_ARTICLES, fichier)]),
+        lastmod: champ('date') || lastModified([join(DOSSIER_ARTICLES, fichier)], new Date().toISOString().slice(0, 10)),
       };
     })
     .filter(Boolean);
@@ -69,9 +74,9 @@ const articles = (() => {
 // Une page /articles vide est en noindex : elle ne doit pas figurer au sitemap.
 const routes = articles.length ? ROUTES : ROUTES.filter((r) => r.path !== '/articles');
 
-const body = [...routes, ...articles].map(({ path, changefreq, priority, sources, lastmod }) => `  <url>
+const body = [...routes, ...articles].map(({ path, changefreq, priority, sources, lastmod, fallback }) => `  <url>
     <loc>${ORIGIN}${path}</loc>
-    <lastmod>${lastmod ?? lastModified(sources)}</lastmod>
+    <lastmod>${lastmod ?? lastModified(sources, fallback)}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`).join('\n');
