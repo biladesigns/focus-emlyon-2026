@@ -1343,6 +1343,46 @@ demandes à Mathieu (export GSC, Website ID Umami, fiche Google Business
 Profile) sont reprises dans le message final avec preuve, effet attendu et
 date de vérification.
 
+### 14/12/2026, revue hebdomadaire : la page officielle emlyon ne cite plus L2M, le lien vers le site manque encore
+
+Accès réseau sortant disponible, septième semaine d'affilée sans coupure.
+Les 10 routes (`/`, `/contact`, `/portfolio`, `/prestations`, `/articles`,
+`/mentions-legales`, `/videaste-evenementiel-lyon`, `/aftermovie-lyon`,
+`/videaste-soiree-privee-lyon`, `/aftermovie-soiree-club-lyon`) répondent
+toutes 200. L'ancienne URL d'article étudiant renvoie bien 410.
+`/sitemap.xml` et `/robots.txt` répondent 200. `npm ci`, `npm run build` et
+`tsc --noEmit` passent sans erreur en local, 11 pages + 404 pré-rendues.
+`src/content/articles/` reste absent : 0 article publié, 0 brouillon.
+Aucun commit depuis celui du 07/12.
+
+**Le correctif `lastmod` du 30/11 n'est toujours pas en production.** Le
+sitemap servi en ligne affiche une date uniforme sur les 10 URLs,
+`2026-12-07` aujourd'hui contre `2026-11-30` la semaine dernière : la date a
+de nouveau suivi un rebuild de Mathieu, mais pas depuis le commit du
+correctif (`da29a94`). Effet SEO quasi nul, non traité cette semaine (voir
+liste).
+
+**Fait nouveau, trouvé en revérifiant le point L2M du 28/09 : la page
+officielle `em-lyon.com/fr/vie-associative/focus` (listée depuis
+`em-lyon.com/en/student-associations`) décrit aujourd'hui FOCUS, en toutes
+lettres, comme « l'association audiovisuelle d'emlyon business school »,
+sans aucune mention de L2M.** Au 28/09, c'était l'inverse : L2M était citée
+comme l'association audiovisuelle de l'école, FOCUS absente. Ce
+chevauchement a donc disparu côté emlyon, sans qu'on l'ait demandé. Ce qui
+reste manquant, vérifié dans le HTML brut de la page : aucun lien vers
+`focus-emlyon.com`. C'est le lien entrant le plus fort possible pour ce
+site (Phase 4 de `SEO-ROADMAP.md`), et la moitié du travail est déjà faite.
+Action proposée dans le message final.
+
+Recherche web refaite sur l'existence d'une fiche Google Business Profile
+pour FOCUS : toujours aucune fiche trouvée, quatrième constat identique
+après le 09/11, le 23/11 et le 07/12.
+
+Aucun export Search Console dans le dépôt, 82 jours sans donnée réelle
+depuis le 23/09. Website ID Umami toujours au placeholder dans
+`src/lib/analytics.ts`, 84 jours après la décision du 21/09. Les trois
+demandes à Mathieu sont reprises dans le message final.
+
 ---
 
 ## Partie B, journal daté
@@ -1441,6 +1481,14 @@ date de vérification.
 | 07/12/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 75 jours. |
 | 07/12/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 77 jours après la décision du 21/09. |
 | 07/12/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Toujours aucune fiche trouvée, troisième constat identique après le 09/11 et le 23/11. À confirmer par Mathieu sur Google Maps/Business Profile. |
+| 14/12/2026 | Codes HTTP vérifiés en production sur 10 routes + ancien article + sitemap + robots.txt | Tout répond 200, sauf l'ancien article (410, attendu). Identique au 07/12. |
+| 14/12/2026 | `npm ci`, `npm run build` et `tsc --noEmit` relancés en local | Build propre, 11 pages + 404 pré-rendues. |
+| 14/12/2026 | Inventaire de `src/content/articles/` | Dossier absent, confirme 0 article publié et 0 brouillon. |
+| 14/12/2026 | Sitemap local comparé au sitemap de production | `lastmod` de production toujours uniforme (`2026-12-07`, contre `2026-11-30` le 07/12), le correctif du 30/11 n'est toujours pas en ligne. Non traité, effet SEO quasi nul. |
+| 14/12/2026 | Pages `em-lyon.com/fr/vie-associative/focus` et `em-lyon.com/en/student-associations` relues en entier | FOCUS y remplace désormais L2M sans mention résiduelle de L2M, mais aucun lien vers `focus-emlyon.com` dans le HTML. Demande transmise à Mathieu. |
+| 14/12/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 82 jours. |
+| 14/12/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 84 jours après la décision du 21/09. |
+| 14/12/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Toujours aucune fiche trouvée, quatrième constat identique après le 09/11, le 23/11 et le 07/12. |
 
 ---
 
@@ -1451,7 +1499,8 @@ date de vérification.
 - [x] ~~Décider si on ralentit la cadence de publication automatique~~ : tranché par le pivot du 04/10, cadence arrêtée, déclencheur désactivé.
 - [x] ~~Déployer le pivot du 04/10 sur Hostinger~~ : confirmé en ligne le 02/11, les 10 URLs répondent, 410 et 404 corrects, pré-rendu vérifié en production sur `/aftermovie-lyon`.
 - [ ] **Mathieu : Search Console, inspection d'URL + demande d'indexation** sur /, /prestations, /portfolio, /videaste-evenementiel-lyon, /aftermovie-lyon (quota d'environ 10/jour). Débloqué depuis le 02/11, toujours jamais fait cinq semaines plus tard : cette session n'a pas accès à la Search Console.
-- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 77 jours d'écart au 07/12.
-- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10, le 02/11, le 09/11, le 23/11, le 30/11 et le 07/12** (Performances 3 mois + Indexation). 75 jours sans export reçu.
-- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »). Aucune fiche trouvée en recherche web au 09/11, au 23/11 ni au 07/12, à confirmer directement sur Google Maps/Business Profile.
-- [x] ~~Corriger le fallback de `lastmod` dans `scripts/generate-sitemap.mjs` quand `git log` échoue~~ : corrigé le 30/11 par une date de repli fixe par route. **En attente de redéploiement** pour que la production arrête de servir une date uniforme à chaque build.
+- [ ] Renseigner le Website ID Umami dans `src/lib/analytics.ts`, puis attendre 30 jours de données avant de conclure quoi que ce soit. 84 jours d'écart au 14/12.
+- [ ] **Fournir l'export Search Console demandé le 28/09, redemandé le 05/10, le 19/10, le 26/10, le 02/11, le 09/11, le 23/11, le 30/11, le 07/12 et le 14/12** (Performances 3 mois + Indexation). 82 jours sans export reçu.
+- [ ] Créer la fiche Google Business Profile (roadmap Phase 0, indépendant du déploiement, levier n°1 sur « vidéaste Lyon »). Aucune fiche trouvée en recherche web au 09/11, au 23/11, au 07/12 ni au 14/12, à confirmer directement sur Google Maps/Business Profile.
+- [x] ~~Corriger le fallback de `lastmod` dans `scripts/generate-sitemap.mjs` quand `git log` échoue~~ : corrigé le 30/11 par une date de repli fixe par route. **En attente de redéploiement** pour que la production arrête de servir une date uniforme à chaque build (toujours pas en ligne au 14/12).
+- [ ] **Demander à Mathieu de contacter la vie associative emlyon pour faire ajouter un lien vers `focus-emlyon.com` sur la page officielle `em-lyon.com/fr/vie-associative/focus`.** Trouvé le 14/12 : cette page ne cite plus L2M et décrit déjà correctement FOCUS comme l'association audiovisuelle de l'école, seul le lien manque. Le lien entrant le plus fort possible pour ce site, la moitié du travail est déjà faite côté emlyon.
