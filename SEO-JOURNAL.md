@@ -1383,6 +1383,50 @@ depuis le 23/09. Website ID Umami toujours au placeholder dans
 `src/lib/analytics.ts`, 84 jours après la décision du 21/09. Les trois
 demandes à Mathieu sont reprises dans le message final.
 
+### 21/12/2026, revue hebdomadaire : fiche Google Business Profile et Website ID Umami promus au rang d'actions, pas seulement de rappels
+
+Accès réseau sortant disponible, mais rate-limiting (429) rencontré en
+début de vérification sur `/sitemap.xml`, `/robots.txt` puis `/` elle-même,
+causé par mes propres requêtes rapprochées contre le CDN Hostinger
+(`hcdn`), pas par une panne du site : après une pause, toutes les mêmes
+URLs répondent à nouveau 200 normalement. À distinguer explicitement des
+blocages réseau « policy denial » documentés fin septembre à fin octobre,
+qui venaient de la politique de l'environnement cloud, pas du site.
+
+Les 10 routes (`/`, `/contact`, `/portfolio`, `/prestations`, `/articles`,
+`/mentions-legales`, les 4 pages piliers) répondent toutes 200. L'ancienne
+URL d'article étudiant renvoie bien 410. `/sitemap.xml` et `/robots.txt`
+répondent 200. `npm ci`, `npm run build` et `tsc --noEmit` passent sans
+erreur en local, 11 pages + 404 pré-rendues. `src/content/articles/` reste
+absent : 0 article publié, 0 brouillon. Aucun commit depuis celui du 14/12
+(`db473bb`).
+
+**Le correctif `lastmod` du 30/11 n'est toujours pas en production**,
+quatrième semaine de suite où ce n'est pas réglé. Le sitemap servi en ligne
+affiche une date uniforme sur les 10 URLs, `2026-12-14` aujourd'hui contre
+`2026-12-07` la semaine dernière : Mathieu a donc reconstruit le site entre
+les deux revues, mais toujours sans partir du commit du correctif
+(`da29a94`). Effet SEO quasi nul comme déjà noté à trois reprises, donc pas
+une action de cette semaine (voir liste des choses non faites).
+
+Aucun export Search Console trouvé dans le dépôt, 89 jours sans donnée
+réelle depuis le 23/09. Website ID Umami toujours au placeholder dans
+`src/lib/analytics.ts`, 91 jours après la décision du 21/09. Recherche web
+refaite sur l'existence d'une fiche Google Business Profile pour FOCUS :
+toujours aucune fiche trouvée, cinquième constat identique après le 09/11,
+le 23/11, le 07/12 et le 14/12.
+
+**Ces deux blocages (fiche Google Business Profile, Website ID Umami)
+passent du statut de rappel dans la liste « à traiter » à celui d'action
+proposée cette semaine.** Raison du changement : les deux sont des tâches Phase 0 de
+`SEO-ROADMAP.md`, aucune des deux ne dépend du déploiement de Mathieu ni
+de l'export Search Console, et elles sont ouvertes depuis respectivement
+78 jours (fiche, Phase 0 écrite le 04/10) et 91 jours (Website ID, décision
+du 21/09) sans qu'une formulation précise et unique (nom exact,
+catégories, où cliquer) leur ait été donnée dans un message final plutôt
+que dans la liste de fond. Voir le message final pour l'énoncé précis de
+chacune.
+
 ---
 
 ## Partie B, journal daté
@@ -1489,6 +1533,13 @@ demandes à Mathieu sont reprises dans le message final.
 | 14/12/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 82 jours. |
 | 14/12/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 84 jours après la décision du 21/09. |
 | 14/12/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Toujours aucune fiche trouvée, quatrième constat identique après le 09/11, le 23/11 et le 07/12. |
+| 21/12/2026 | Codes HTTP vérifiés en production sur 10 routes + ancien article + sitemap + robots.txt | Tout répond 200, sauf l'ancien article (410, attendu). 429 transitoire au tout début, causé par mes propres requêtes rapprochées contre le CDN Hostinger, résolu après une pause : pas un problème du site. |
+| 21/12/2026 | `npm ci`, `npm run build` et `tsc --noEmit` relancés en local | Build propre, 11 pages + 404 pré-rendues. |
+| 21/12/2026 | Inventaire de `src/content/articles/` | Dossier absent, confirme 0 article publié et 0 brouillon. |
+| 21/12/2026 | Sitemap local comparé au sitemap de production | `lastmod` de production toujours uniforme (`2026-12-14`, contre `2026-12-07` le 14/12), le correctif du 30/11 n'est toujours pas en ligne quatrième semaine de suite. Non traité, effet SEO quasi nul. |
+| 21/12/2026 | Demande d'export Search Console renvoyée à Mathieu | Aucun export reçu depuis le 23/09, 89 jours. |
+| 21/12/2026 | Vérifié le Website ID Umami dans `src/lib/analytics.ts` | Toujours la valeur par défaut, 91 jours après la décision du 21/09. Promu au rang d'action cette semaine (voir partie A). |
+| 21/12/2026 | Recherche web sur l'existence d'une fiche Google Business Profile pour FOCUS | Toujours aucune fiche trouvée, cinquième constat identique après le 09/11, le 23/11, le 07/12 et le 14/12. Promue au rang d'action cette semaine (voir partie A). |
 
 ---
 
